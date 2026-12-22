@@ -221,7 +221,7 @@ class Settings:
     model: str = os.getenv("STT_MODEL", "large-v3-turbo")
     device: str = os.getenv("STT_DEVICE", "auto")
     compute_type: str = os.getenv("STT_COMPUTE_TYPE", "int8_float16")
-    haas_model: str = os.getenv("STT_HAAS_MODEL", "third-intelligence/Haas-ja-v1.0")
+    haas_model: str = os.getenv("STT_HAAS_MODEL", "third-intelligence/Haas-ja-v1.5")
     language: str = os.getenv("STT_LANGUAGE", "ja")
     api_key: str = os.getenv("STT_API_KEY", "")
     stream_max_utterance_seconds: float = field(default_factory=load_max_utterance_seconds)

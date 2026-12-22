@@ -97,7 +97,7 @@ sudo journalctl -u stt-gateway -f
 | `STT_MODEL` | `large-v3-turbo` | faster-whisper のモデル名（whisper のみ） |
 | `STT_DEVICE` | `auto` | `auto` / `cuda` / `cpu`（whisper のみ） |
 | `STT_COMPUTE_TYPE` | `int8_float16` | `int8` / `int8_float16` / `float16` / `float32`（whisper のみ） |
-| `STT_HAAS_MODEL` | `third-intelligence/Haas-ja-v1.0` | Haas-ja のモデル（haas のみ） |
+| `STT_HAAS_MODEL` | `third-intelligence/Haas-ja-v1.5` | Haas-ja のモデル（haas のみ） |
 
 - 起動時に読み込むのは `STT_BACKEND` のモデルだけ。ほかのエンジンのモデルは初めて指定されたときに読み込み、その後は GPU に置いたままにする。
 - `STT_BACKCHANNEL_BOUNDARY_MODEL` を設定していて、`STT_ENABLED_BACKENDS` に `haas` が入っている場合は、haas のモデルも起動時に読み込む。

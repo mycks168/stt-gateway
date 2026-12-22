@@ -94,7 +94,7 @@ ack_generator / stream_audio_decoder / pcm_audio / serial_transcriber` とする
 | `STT_MODEL` | `large-v3-turbo` | whisper | faster-whisper のモデル名 |
 | `STT_DEVICE` | `auto` | whisper | `auto` / `cuda` / `cpu` |
 | `STT_COMPUTE_TYPE` | `int8_float16` | whisper | `int8` / `int8_float16` / `float16` / `float32` |
-| `STT_HAAS_MODEL` | `third-intelligence/Haas-ja-v1.0` | haas | Hugging Face のモデル ID または `.nemo` ファイルのパス |
+| `STT_HAAS_MODEL` | `third-intelligence/Haas-ja-v1.5` | haas | Hugging Face のモデル ID または `.nemo` ファイルのパス |
 | `STT_LANGUAGE` | `ja` | 共通 | リクエストで `language` を省略したときの言語 |
 | `STT_API_KEY` | (空) | 共通 | Bearer トークン。空のときはトークンの値を検証しない |
 | `STT_WORKERS` | `1` | 共通 | uvicorn のワーカープロセス数（`scripts/run_server.sh` が使う）。1 以上の整数 |
@@ -508,8 +508,9 @@ VAD（発話区間検出）を有効にし、しきい値は 0.3 とする（既
 3. `haas_asr.transcribe_longform` で文字起こしする。Haas-ja は 30 秒以下の発話で学習されており、
    長い音声は無音位置で分割して推論する必要があるため。30 秒以下の音声はそのまま 1 チャンクになる。
 
-Haas-ja の出力は「、」はある程度付くが「。」はほとんど付かない。フィラー（「えー」など）の
-扱いは実音声で確認していない。
+既定のモデル（Haas-ja-v1.5）の出力には「。」「、」「？」が付く。出力モードは指定せず、
+モデルの既定の `verbatim`（話したとおりの書き起こし）を使うため、「あの」「まあ」などの
+つなぎ言葉も残る。
 
 ### 3.3 /stream
 

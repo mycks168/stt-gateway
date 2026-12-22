@@ -84,7 +84,7 @@ def test_load_haas_transcriber_uses_longform_recognition(
     monkeypatch.setitem(sys.modules, "haas_asr", fake_haas_asr)
     monkeypatch.setattr(haas_backend, "decode_for_haas", _decode_two_seconds)
 
-    transcriber = haas_backend.load_haas_transcriber("third-intelligence/Haas-ja-v1.0")
+    transcriber = haas_backend.load_haas_transcriber("third-intelligence/Haas-ja-v1.5")
 
     assert transcriber.transcribe(Path("a.wav"), "ja").text == "長い音声"
     assert longform_calls == [(fake_model, _TWO_SECONDS, haas_backend.LONGFORM_BATCH_SIZE)]
@@ -103,5 +103,5 @@ def test_load_haas_transcriber_explains_missing_extra(monkeypatch: pytest.Monkey
     monkeypatch.setattr(builtins, "__import__", import_without_haas)
 
     with pytest.raises(RuntimeError) as exc_info:
-        haas_backend.load_haas_transcriber("third-intelligence/Haas-ja-v1.0")
+        haas_backend.load_haas_transcriber("third-intelligence/Haas-ja-v1.5")
     assert "uv sync --extra haas" in str(exc_info.value)

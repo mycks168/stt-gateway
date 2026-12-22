@@ -1676,8 +1676,8 @@ wheels = [
 
 [[package]]
 name = "haas-asr"
-version = "0.1.0"
-source = { git = "https://github.com/third-intelligence/Haas-ASR.git?rev=acc614f68769dcbfae9dba96b48439c4a66295af#acc614f68769dcbfae9dba96b48439c4a66295af" }
+version = "1.5.0"
+source = { git = "https://github.com/third-intelligence/Haas-ASR.git?rev=376be1f86660af3e084a96d11d693c23f6227b74#376be1f86660af3e084a96d11d693c23f6227b74" }
 dependencies = [
     { name = "flash-linear-attention", marker = "python_full_version >= '3.11' and sys_platform != 'emscripten' and sys_platform != 'win32'" },
     { name = "librosa", version = "0.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'" },
@@ -5476,7 +5476,7 @@ requires-dist = [
     { name = "av", specifier = ">=11" },
     { name = "fastapi", specifier = ">=0.115.0" },
     { name = "faster-whisper", specifier = ">=1.0.3" },
-    { name = "haas-asr", marker = "python_full_version >= '3.11' and sys_platform == 'linux' and extra == 'haas'", git = "https://github.com/third-intelligence/Haas-ASR.git?rev=acc614f68769dcbfae9dba96b48439c4a66295af" },
+    { name = "haas-asr", marker = "python_full_version >= '3.11' and sys_platform == 'linux' and extra == 'haas'", git = "https://github.com/third-intelligence/Haas-ASR.git?rev=376be1f86660af3e084a96d11d693c23f6227b74" },
     { name = "httpx", specifier = ">=0.27.0" },
     { name = "numpy", specifier = ">=1.24" },
     { name = "nvidia-cublas-cu12", marker = "sys_platform == 'linux'", specifier = ">=12.4" },

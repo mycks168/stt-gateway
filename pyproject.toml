@@ -36,7 +36,7 @@ dependencies = [
 haas = [
   # 精度と速度を検証した版。haas-asr 側には上限が無く、新しい torch が選ばれてしまうため固定する。
   "torch==2.14.0 ; python_version >= '3.11' and sys_platform == 'linux'",
-  "haas-asr @ git+https://github.com/third-intelligence/Haas-ASR.git@acc614f68769dcbfae9dba96b48439c4a66295af ; python_version >= '3.11' and sys_platform == 'linux'",
+  "haas-asr @ git+https://github.com/third-intelligence/Haas-ASR.git@376be1f86660af3e084a96d11d693c23f6227b74 ; python_version >= '3.11' and sys_platform == 'linux'",
 ]
 
 # /stream で相槌を出すときだけ必要。silero-vad は torch に依存して重いため extras に分ける。

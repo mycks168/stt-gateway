@@ -16,7 +16,7 @@ _BASE_SETTINGS = Settings(
     model="large-v3-turbo",
     device="auto",
     compute_type="int8_float16",
-    haas_model="third-intelligence/Haas-ja-v1.0",
+    haas_model="third-intelligence/Haas-ja-v1.5",
 )
 
 
@@ -30,7 +30,7 @@ def test_describe_backend_whisper_uses_whisper_settings() -> None:
 def test_describe_backend_haas_ignores_whisper_settings() -> None:
     description = backends.describe_backend(_BASE_SETTINGS, "haas")
     assert description == backends.BackendDescription(
-        "haas", "third-intelligence/Haas-ja-v1.0", "cuda", "bfloat16"
+        "haas", "third-intelligence/Haas-ja-v1.5", "cuda", "bfloat16"
     )
 
 
@@ -60,4 +60,4 @@ def test_load_transcriber_haas_loads_haas_model(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setitem(sys.modules, "haas_asr", fake_haas_asr)
 
     backends.load_transcriber(_BASE_SETTINGS, "haas")
-    assert loaded == [("third-intelligence/Haas-ja-v1.0", "cuda")]
+    assert loaded == [("third-intelligence/Haas-ja-v1.5", "cuda")]
